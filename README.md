@@ -1,5 +1,22 @@
 # Smart Farming System Documentation
 
+## Model evaluation (portfolio case study)
+
+`data/crop_recommendation.csv` is the **2,200-row Crop Recommendation dataset** (22 crops × 100 rows, 7 soil/weather features, no missing values or duplicates), copied from the publicly available Crop Recommendation dataset via the [Harvestify Data-processed folder](https://github.com/Gladiator07/Harvestify/blob/master/Data-processed/crop_recommendation.csv). The root `crop_recommendation.csv` is only a 3-row sample for the Flask demo.
+
+Run `python evaluate_baselines.py` (requires pandas and scikit-learn) to reproduce the portfolio numbers; the captured output is in `baseline_results.txt`. Using an unstratified 80/20 split (`random_state=42`, 1,760 train / 440 test):
+
+| Model on the same hold-out | Accuracy | Correct / 440 |
+|---|---:|---:|
+| Majority-class baseline (`DummyClassifier`) | 2.5% | 11 |
+| Scaled logistic regression (`max_iter=2000`) | 96.36% | — |
+| 100-tree Random Forest | 99.32% | 437 |
+
+- Random Forest train accuracy was 100.0%, so the 99.32% hold-out score is the one quoted.
+- The 3 test errors were `rice → jute` (2) and `mothbeans → lentil` (1).
+- Feature importance: rainfall 0.227, humidity 0.211, K 0.181, P 0.144, N 0.109, temperature 0.076, pH 0.052.
+- An earlier portfolio figure of 90% accuracy was not reproducible and has been replaced with these measured results.
+
 ## Project Overview
 This smart farming system is a comprehensive solution that combines crop prediction, path planning for field coverage, and pesticide recommendations. The system uses machine learning and optimization algorithms to help farmers make data-driven decisions.
 
